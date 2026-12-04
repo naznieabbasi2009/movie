@@ -1,9 +1,9 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\CategoryMovie;
+use App\Models\Categories;
+use App\Models\Category;
 use App\Models\CategoryNews;
 use App\Models\Movie;
 use Illuminate\Http\Request;
@@ -16,7 +16,7 @@ class MovieController extends Controller
     public function index()
     {
         $movies=Movie::all();
-        return view("Admin.movies.index" , compact('movies'));
+        return view("Admin.Movies.index" , compact('movies'));
     }
 
     /**
@@ -24,8 +24,8 @@ class MovieController extends Controller
      */
     public function create()
     {
-        $categories = CategoryMovie::all();
-        return view("Admin.movies.create" , compact(['categories']));
+        $categories = Categories::all();
+        return view("Admin.Movies.create" , compact(['categories']));
     }
 
     /**
@@ -72,9 +72,9 @@ class MovieController extends Controller
      */
     public function edit(string $id)
     {
-        $categories = CategoryMovie::all();
+        $categories = Categories::all();
         $movie = Movie::findOrFail($id);
-        return view("Admin.movies.edit" , compact(['movie' , 'categories']));
+        return view("Admin.Movies.edit" , compact(['movie' , 'categories']));
     }
 
     /**
@@ -103,7 +103,6 @@ class MovieController extends Controller
         $Movie->update($validated);
         return redirect('Admin/movies/')->with('status', 'با موفقیت ویرایش شد.');
     }
-
     /**
      * Remove the specified resource from storage.
      */

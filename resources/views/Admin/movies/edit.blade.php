@@ -1,16 +1,12 @@
-<?php
 @extends('Admin.layouts.master')
-
-
 @section('content')
-
 
     <!-- Browser Default -->
     <div class="col-md mb-4 mb-md-0">
         <div class="card">
             <h5 class="card-header">   ویرایش کردن  فیلم {{$movie->title}}</h5>
             <div class="card-body">
-                <form class="browser-default-validation" action="{{route('movie.update' , $movie->id)}}" method="post" enctype="multipart/form-data">
+                <form class="browser-default-validation" action="{{route('movies.update' , $movie->id)}}" method="post" enctype="multipart/form-data">
                     @method('PUT')
                     @if ($errors->any())
                         <div class="alert alert-danger">
@@ -22,7 +18,7 @@
                         </div>
                     @endif
                     <div class="mb-3">
-                        <label class="form-label" for="basic-default-name">عنوان دسته بندی </label>
+                        <label class="form-label" for="basic-default-name">عنوان  فیلم </label>
                         <input
                             value="{{$movie->title}}"
                             name="title"
@@ -121,7 +117,7 @@
                             class="form-control"
                             id="basic-default-name"
                         >
-                                                  {{$movie->content}}
+                            {{$movie->content}}
 
                         </textarea>
                     </div>
@@ -134,9 +130,4 @@
             </div>
         </div>
     </div>
-    <!-- /Browser Default -->
-
-
-
-
 @endsection

@@ -4,52 +4,69 @@
         <div class="d-flex justify-content-between align-items-center card-header">
             <h5 class="mb-0">گالری</h5>
             <a href="{{ route('gallery.create') }}" class="btn btn-primary">
-                <i class="ti ti-plus me-1"></i> افزودن گالری
+                <i class="ti ti-plus me-1"></i> افزودن تصویر
             </a>
         </div>
 
-        <div class="table-responsive text-nowrap">
+        <div class="table-responsive">
             <table class="table">
                 <thead>
                 <tr>
                     <th>تصویر</th>
                     <th>عنوان</th>
-                    <th>نام فیلم</th>
+                    <th>فیلم</th>
+                    <th>وضعیت</th>
                     <th>عملیات</th>
                 </tr>
                 </thead>
+
                 <tbody class="table-border-bottom-0">
-                @forelse($galleries as $gallery)
+                @forelse($gallery as $item)
                     <tr>
                         <td>
-                            @if($gallery->image)
-                                <img src="{{ asset('storage/' . $gallery->image) }}"
-                                     alt="{{ $gallery->title }}"
-                                     width="70" height="50" style="object-fit: cover;" />
+                            <img src="{{ asset('storage/'.$item->image) }}" width="70" height="50" style="object-fit: cover;" alt="">
+                        </td>
+                        <td>{{ $item->title }}</td>
+                        <td>{{ $item->movie_id }}</td>
+                        <td>
+                            @if($item->status == 1)
+                                <span class="badge bg-label-success">فعال</span>
                             @else
-                                <img src="{{ asset('storage/gallery/images.png') }}"
-                                     alt="بدون تصویر"
-                                     width="70" height="50" style="object-fit: cover;" />
+                                <span class="badge bg-label-secondary">غیرفعال</span>
                             @endif
                         </td>
-                        <td><span class="fw-medium">{{ $gallery->title }}</span></td>
-                        <td>{{ $gallery->movies->title ?? '—' }}</td>
                         <td>
                             <div class="dropdown">
                                 <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
                                     <i class="ti ti-dots-vertical"></i>
                                 </button>
+
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="{{ route('gallery.edit', $item->id) }}">
+                                        <i class="ti ti-pencil me-1"></i> ویرایش
+                                    </a>
+
+                                    <form action="{{ route('gallery.destroy', $item->id) }}" method="POST"
+                                          onsubmit="return confirm('آیا از حذف این تصویر مطمئن هستید؟')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="ti ti-trash me-1"></i> حذف
+                                        </button>
+                                    </form>
                                 </div>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-3">هیچ کالکشنی ثبت نشده است.</td>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            هیچ تصویری ثبت نشده است.
+                        </td>
                     </tr>
                 @endforelse
                 </tbody>
             </table>
         </div>
-
     </div>
 @endsection
